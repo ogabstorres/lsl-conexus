@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: url("fundo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: rgba(0, 0, 50, 0.8);
+  color: white;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Menu */
+.menu {
+  list-style-type: none;
+  padding: 0;
+}
+
+.menu li {
+  margin: 8px 0;
+}
+
+.dropdown-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  padding: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+/* Submenu animado */
+.dropdown-container {
+  max-height: 0;
+  overflow: hidden;
+  list-style-type: none;
+  padding-left: 20px;
+  transition: max-height 0.4s ease;
+}
+
+.dropdown-container.show {
+  max-height: 500px; /* suficiente para exibir conteúdo */
+}
+
+.dropdown-container li {
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.dropdown-container li:hover {
+  text-decoration: underline;
+}
+
+/* Conteúdo principal */
+.content {
+  flex: 1;
+  padding: 20px;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}
