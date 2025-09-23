@@ -1,80 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LSL Conexus</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LSL Conexus — Protótipo</title>
+  <style>
+    :root{
+      --accent:#1f7a8c;
+      --accent-2:#145a66;
+      --bg:#f4f7f9;
+      --card:#ffffff;
+      --muted:#586069;
+      --glass: rgba(255,255,255,0.65);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#e6f2f6 0%, #f8fbfc 100%);min-height:100vh;color:#0b2940}
+    /* hero with user-provided background placeholder */
+    .hero{
+      background-image: url('background.jpg'); /* substitua por sua imagem */
+      background-size:cover;background-position:center;min-height:220px;border-bottom-left-radius:22px;border-bottom-right-radius:22px;display:flex;align-items:center;padding:28px;
+    }
+    .hero .overlay{backdrop-filter: blur(4px);background:linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));padding:18px;border-radius:12px}
+    .container{max-width:1100px;margin:18px auto;padding:0 18px}
+    header{display:flex;align-items:center;gap:16px}
+ 
+    h1{font-size:20px;margin:0}
+    .subtitle{color:var(--muted);font-size:13px}
+ 
+    /* layout */
+    .layout{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:18px}
+    nav{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .menu{margin-top:14px}
+    .menu button{display:block;width:100%;text-align:left;padding:10px;border:0;background:none;border-radius:8px;margin-bottom:6px;cursor:pointer}
+    .menu button.active{background:linear-gradient(90deg,rgba(31,122,140,0.12),rgba(20,90,102,0.06));font-weight:600}
+ 
+    /* subnav */
+    .subnav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
+    .pill{padding:8px 12px;border-radius:999px;background:transparent;border:1px solid rgba(11,41,64,0.06);cursor:pointer}
+    .pill.active{background:var(--accent);color:white;border-color:transparent}
+ 
+    main{min-height:420px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.05)}
+ 
+    /* grid of subpages */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .tile{padding:12px;border-radius:10px;border:1px solid rgba(11,41,64,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(248,250,251,0.9));cursor:pointer}
+ 
+    /* simple footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+ 
+    /* responsive */
+    @media (max-width:880px){.layout{grid-template-columns:1fr}.menu{display:flex;gap:6px;overflow:auto}}
+ 
+    /* login */
+    .login-trigger{margin-left:auto}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    .btn.primary{background:var(--accent);color:white}
+ 
+    /* small helpers */
+    .muted{color:var(--muted);font-size:13px}
+  </style>
 </head>
 <body>
-  <div class="sidebar">
-    <h2>Menu</h2>
-    <ul class="menu">
-      <li>
-        <button class="dropdown-btn">Controle Milk Run <span class="arrow">▸</span></button>
-        <ul class="dropdown-container">
-          <li>
-            <button class="dropdown-btn">Milk Run Interno <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li id="viagem-interno">Controle de Viagem Interno</li>
-              <li id="fcde">Preenchimento de FCDE</li>
-              <li id="historico-interno">Histórico de Arquivos</li>
-            </ul>
-          </li>
-          <li>
-            <button class="dropdown-btn">Milk Run Externo <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li>Controle de Viagem Externo</li>
-              <li>Ordem de Coleta</li>
-              <li>Acompanhamento APP MRE</li>
-              <li>Histórico Centralizado</li>
-            </ul>
-          </li>
-          <li>
-            <button class="dropdown-btn">Treinamentos <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li>Histórico de Presença</li>
-              <li>Card Digital</li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-
-      <li>
-        <button class="dropdown-btn">ADM/RH/Pessoal <span class="arrow">▸</span></button>
-        <ul class="dropdown-container">
-          <li>
-            <button class="dropdown-btn">Abono <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li>Criar Solicitação</li>
-              <li>Histórico</li>
-            </ul>
-          </li>
-          <li>
-            <button class="dropdown-btn">Hora Extra <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li>Criar Solicitação</li>
-              <li>Histórico</li>
-            </ul>
-          </li>
-          <li>
-            <button class="dropdown-btn">Controle de Materiais <span class="arrow">▸</span></button>
-            <ul class="dropdown-container">
-              <li>EPI</li>
-              <li>Materiais de Expediente</li>
-              <li>Histórico de Registro</li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-    </ul>
+  <div class="hero">
+    <div class="container">
+      <div class="overlay">
+        <header>
+          <div class="brand">
+            <div class="logo">LS</div>
+            <div>
+              <h1>LSL Conexus</h1>
+              <div class="subtitle">Intranet de controle — Milk Run & ADM/RH/PESSOAL</div>
+            </div>
+          </div>
+          <div class="login-trigger" style="margin-left:18px">
+            <button class="btn" id="openLogin">Entrar</button>
+          </div>
+        </header>
+      </div>
+    </div>
   </div>
-
-  <div class="content" id="main-content">
-    <h1>BEM VINDO AO LSL CONEXUS</h1>
-    <p>Selecione uma opção no menu lateral.</p>
+ 
+  <div class="container">
+    <div class="layout">
+      <nav class="card">
+        <div class="menu">
+          <button class="tabBtn active" data-tab="milk">CONTROLE MILK RUN</button>
+          <button class="tabBtn" data-tab="adm">ADM / RH / PESSOAL</button>
+          <hr style="opacity:.06;margin:10px 0"/>
+          <div class="muted">Atalhos</div>
+          <button class="shortcut" onclick="alert('Abrir roteirização (protótipo)')">Roteirização</button>
+          <button class="shortcut" onclick="alert('Abrir painel de absenteísmo (protótipo)')">Absenteísmo</button>
+        </div>
+      </nav>
+ 
+      <main>
+        <div id="milkTab" class="card tabContent">
+          <div class="subnav" id="milkSubnav">
+            <button class="pill active" data-sub="controle">Controle Geral</button>
+            <button class="pill" data-sub="roteirizacao">Roteirização</button>
+            <button class="pill" data-sub="painel">Painel de Indicadores</button>
+            <button class="pill" data-sub="registros">Registros Digitais</button>
+          </div>
+ 
+          <div id="milkContent">
+            <div class="grid">
+              <div class="tile">Quadro síntese — status rápido</div>
+              <div class="tile">Mapa de rotas</div>
+              <div class="tile">Controle de carretas</div>
+              <div class="tile">Entradas / Saídas (log)</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div id="admTab" class="card tabContent" style="display:none">
+          <div class="subnav" id="admSubnav">
+            <button class="pill active" data-sub="pessoal">Pessoal</button>
+            <button class="pill" data-sub="rh">RH</button>
+            <button class="pill" data-sub="relatorios">Relatórios</button>
+          </div>
+          <div id="admContent">
+            <div class="grid">
+              <div class="tile">Controle de ponto</div>
+              <div class="tile">Ficha de colaboradores</div>
+              <div class="tile">Gestão de faltas</div>
+            </div>
+          </div>
+        </div>
+ 
+        <footer>Protótipo — diga pro Max qual funcionalidade quer avançar agora.</footer>
+      </main>
+    </div>
   </div>
-
-  <script src="script.js"></script>
+ 
+  <!-- simples modal de login -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,41,64,0.36)">
+    <div style="width:360px;background:var(--card);padding:16px;border-radius:12px">
+      <h3 style="margin:0 0 8px 0">Login (protótipo)</h3>
+      <input id="user" placeholder="Usuário" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-bottom:8px" />
+      <input id="pass" placeholder="Senha" type="password" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef2;margin-bottom:12px" />
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal()">Cancelar</button>
+        <button class="btn primary" onclick="doLogin()">Entrar</button>
+      </div>
+    </div>
+  </div>
+ 
+  <script>
+    // main tab switching
+    document.querySelectorAll('.tabBtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = btn.dataset.tab;
+        document.getElementById('milkTab').style.display = t==='milk' ? 'block' : 'none';
+        document.getElementById('admTab').style.display = t==='adm' ? 'block' : 'none';
+      })
+    })
+ 
+    // subnav pills
+    function setupSubnav(rootId, contentId){
+      const root = document.getElementById(rootId);
+      root.querySelectorAll('.pill').forEach(p=>{
+        p.addEventListener('click', ()=>{
+          root.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+          p.classList.add('active');
+          // simple demo: change content area text
+          const area = document.getElementById(contentId);
+          area.innerHTML = '<div class="grid"><div class="tile">Conteúdo: '+p.dataset.sub+'</div><div class="tile">Ações rápidas</div></div>'
+        })
+      })
+    }
+    setupSubnav('milkSubnav','milkContent');
+    setupSubnav('admSubnav','admContent');
+ 
+    // login modal
+    const modal = document.getElementById('modal');
+    document.getElementById('openLogin').addEventListener('click', ()=>modal.style.display='flex');
+    function closeModal(){modal.style.display='none'}
+    function doLogin(){
+      const u = document.getElementById('user').value || 'usuário';
+      closeModal();
+      alert('Bem-vindo, '+u+' — login simulacro (implemente backend para autenticação)')
+    }
+    window.closeModal = closeModal; window.doLogin = doLogin;
+ 
+    // small: remember to replace 'fundo.jpg' with your image path
+  </script>
 </body>
 </html>
